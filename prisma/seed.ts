@@ -60,13 +60,13 @@ async function main() {
     {
       name: "Ginza Mini Box - 12 peças", slug: "ginza-mini", categorySlug: "combinado",
       description: "12 Peças (4 California de salmão e abacate, 4 hosomaki de salmão, 2 nigiri de salmão e 2 hot rolls)",
-      price: 9.90, images: ["/Menu/combinado/ginza_mini_box.jpeg"],
+      price: 10.50, images: ["/Menu/combinado/ginza_mini_box.jpeg"],
       isContainsRawFish: true, allergens: ["fish", "shellfish"], spiceLevel: SpiceLevel.NONE,
     },
     {
-      name: "Ginza Bento Box - 16 peças", slug: "ginza-bento-box", categorySlug: "combinado",
+      name: "Bento Box - 16 peças", slug: "ginza-bento-box", categorySlug: "combinado",
       description: "16 Peças (8 California de salmão e abacate, 4 hosomaki de salmão e 4 hot rolls)",
-      price: 12.90, images: ["/Menu/combinado/ginza_bento_box.jpeg"],
+      price: 14.50, images: ["/Menu/combinado/ginza_bento_box.jpeg"],
       isContainsRawFish: true, allergens: ["fish", "shellfish"], spiceLevel: SpiceLevel.NONE,
     },
     {
@@ -76,39 +76,39 @@ async function main() {
       isContainsRawFish: true, allergens: ["fish", "shellfish"], spiceLevel: SpiceLevel.NONE,
     },
     {
-      name: "Ginza Salmão Lovers - 16 peças", slug: "ginza-salmon-lovers", categorySlug: "combinado",
+      name: "Salmão Lovers - 16 peças", slug: "ginza-salmon-lovers", categorySlug: "combinado",
       description: "16 Peças (8 California de salmão e abacate, 4 hosomaki de salmão, 2 nigiri de salmão e 2 gunkan de salmão.)",
-      price: 14.90, images: ["/Menu/combinado/ginza_salmon_lovers.jpeg"],
+      price: 16.90, images: ["/Menu/combinado/ginza_salmon_lovers.jpeg"],
       isContainsRawFish: true, allergens: ["fish", "shellfish"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Ginza Rainbow - 16 peças", slug: "ginza-rainbow", categorySlug: "combinado",
       description: "16 Peças (8 California variados, 2 nigiri de salmão, 1 nigiri de atum, 1 nigiri de camarão, 2 gunkan de salmão e 2 gunkan de abacate e manga.)",
-      price: 15.90, images: ["/Menu/combinado/ginza_rainbow.jpeg"],
+      price: 19.50, images: ["/Menu/combinado/ginza_rainbow.jpeg"],
       isContainsRawFish: true, allergens: ["fish", "shellfish"], spiceLevel: SpiceLevel.NONE,
     },
     {
-      name: "Ginza California Lovers - 16 peças", slug: "clifornia-lovers", categorySlug: "combinado",
+      name: "California Lovers - 16 peças", slug: "clifornia-lovers", categorySlug: "combinado",
       description: "16 Peças Seleção de California com recheios variados",
-      price: 16.00, images: ["/Menu/combinado/ginza_california_lovers.jpeg"],
+      price: 14.90, images: ["/Menu/combinado/ginza_california_lovers.jpeg"],
       isContainsRawFish: true, allergens: ["fish", "shellfish"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Ginza Duo Box - 32 peças", slug: "ginza-duo-box", categorySlug: "combinado",
       description: "32 Peças (8 California de salmão e manga, 8 California de salmão e abacate, 8 hosomaki de salmão e 8 hot rolls)",
-      price: 24.90, images: ["/Menu/combinado/ginza_duo_box.jpeg"],
+      price: 29.50, images: ["/Menu/combinado/ginza_duo_box.jpeg"],
       isContainsRawFish: true, allergens: ["fish", "shellfish"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Alma de Ginza - 20 peças", slug: "alma-de-ginza", categorySlug: "combinado",
       description: "20 peças (8 california salmão, 4 hosomaki salmão, 2 nigiri salmão, 2 nigiri atum, 2 gunkan salmão roll, 2 sashimi salmão)",
-      price: 20.00, images: ["/Menu/combinado/example.jpg"],
+      price: 24.00, images: ["/Menu/combinado/example.jpg"],
       isContainsRawFish: true, allergens: ["fish", "shellfish"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Combinado Ginza - 23 peças", slug: "ginza-combo-20pic", categorySlug: "combinado",
       description: "23 Peças (8 california salmão, 4 hosomaki salmão, 2 nigiri salmão, 2 nigiri atum, 2 gunkan salmão roll, 2 sashimi salmão, 3 peças extras)",
-      price: 24.00, images: ["/Menu/combinado/ginza-combo-20pic.jpeg"],
+      price: 25.00, images: ["/Menu/combinado/ginza-combo-20pic.jpeg"],
       isContainsRawFish: true, allergens: ["fish", "shellfish"], spiceLevel: SpiceLevel.NONE,
     },
     {
@@ -130,7 +130,7 @@ async function main() {
     {
       name: "Nigiri Salmão - 2 peças", slug: "salmon-nigiri", categorySlug: "nigiri",
       description: "Salmão fresco sobre arroz temperado",
-      price: 3.60, images: ["/Menu/nigiri/nigiri-salmon.png"],
+      price: 3.50, images: ["/Menu/nigiri/nigiri-salmon.png"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
     },
     {
@@ -142,25 +142,25 @@ async function main() {
     {
       name: "Nigiri Camarão - 2 peças", slug: "shrimp-nigiri", categorySlug: "nigiri",
       description: "Camarão sobre arroz temperado",
-      price: 4.50, images: ["/Menu/nigiri/nigiri-shrimp.png"],
+      price: 3.00, images: ["/Menu/nigiri/nigiri-shrimp.png"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Nigiri Salmão braseado - 2 peças", slug: "braised salmon", categorySlug: "nigiri",
       description: "Salmão braseado premium sobre arroz temperado",
-      price: 4.00, images: ["/Menu/nigiri/nigiri-salmon-braseado.png"],
+      price: 3.80, images: ["/Menu/nigiri/nigiri-salmon-braseado.png"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Nigiri Abacate - 2 peças", slug: "abacate-nigiri", categorySlug: "nigiri",
       description: "Abacate sobre arroz temperado",
-      price: 3.00, images: ["/Menu/nigiri/nigiri-abacado.png"],
+      price: 2.90, images: ["/Menu/nigiri/nigiri-abacado.png"],
       allergens: ["shellfish"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Nigiri Polvo - 2 peças", slug: "octopus-nigiri", categorySlug: "nigiri",
       description: "Polvo premium sobre arroz temperado",
-      price: 4.50, images: ["/Menu/nigiri/nigiri-octopus.jpg"],
+      price: 4.00, images: ["/Menu/nigiri/nigiri-octopus.jpg"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
     },
 
@@ -168,38 +168,38 @@ async function main() {
     {
       name: "Hosomaki Salmão (Sake Maki) - 8 peças", slug: "hosomaki-salmon", categorySlug: "hoso-maki",
       description: "Salmão fresco enrolado em nori e arroz",
-      price: 6.80, images: ["/Menu/hosomaki/hosomaki-salmon.jpg"],
+      price: 6.50, images: ["/Menu/hosomaki/hosomaki-salmon.jpg"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Hosomaki Atum (Tekka Maki) - 8 peças", slug: "hosomaki-tuna", categorySlug: "hoso-maki",
       description: "Atum fresco enrolado em nori e arroz",
-      price: 8.00, images: ["/Menu/hosomaki/hosomaki-tuna.jpg"],
+      price: 7.50, images: ["/Menu/hosomaki/hosomaki-tuna.jpg"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Hosomaki Pepino (Kappa Maki) - 8 peças", slug: "hosomaki-pepino", categorySlug: "hoso-maki",
       description: "Pepino enrolado em nori e arroz",
-      price: 6.30, images: ["/Menu/hosomaki/hosomaki-pipino.jpg"],
+      price: 5.00, images: ["/Menu/hosomaki/hosomaki-pipino.jpg"],
       isVegetarian: true, isVegan: true, isGlutenFree: true,
       allergens: [], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Hosomaki Camarão (Ebi Maki) - 8 peças", slug: "hosomaki-camarao", categorySlug: "hoso-maki",
       description: "Camarão cozido enrolado em nori e arroz",
-      price: 6.60, images: ["/Menu/hosomaki/hosomaki-camarao.png"],
+      price: 5.50, images: ["/Menu/hosomaki/hosomaki-camarao.png"],
       isContainsRawFish: true, allergens: ["fish", "egg"],
     },
     {
       name: "Hosomaki Abacate - 8 peças", slug: "hosomaki-avocado", categorySlug: "hoso-maki",
       description: "Abacate enrolado em nori e arroz",
-      price: 6.30, images: ["/Menu/hosomaki/hosomaki-abacado.jpg"],
+      price: 5.00, images: ["/Menu/hosomaki/hosomaki-abacado.jpg"],
       allergens: ["shellfish", "sesame"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Hosomaki Manga - 8 peças", slug: "hosomaki-mango", categorySlug: "hoso-maki",
       description: "Manga doce enrolada em nori e arroz",
-      price: 6.30, images: ["/Menu/hosomaki/hosomaki-mango.jpg"],
+      price: 5.00, images: ["/Menu/hosomaki/hosomaki-mango.jpg"],
       isVegetarian: true, isVegan: true, isGlutenFree: true,
       allergens: [], spiceLevel: SpiceLevel.NONE,
     },
@@ -226,7 +226,7 @@ async function main() {
     {
       name: "California de Salmão com Cobertura de Salmão Braseado - 8 peças", slug: "uramaki-salmon-braised-salmon-topping", categorySlug: "uramaki",
       description: "Rolo de arroz com salmão, abacate, pepino e queijo Philadelphia, coberto com fatias de salmão braseado.",
-      price: 9.00, images: ["/Menu/uramaki/uramaki_salmon_cobertura_salmon_braseado.jpeg"],
+      price: 8.80, images: ["/Menu/uramaki/uramaki_salmon_cobertura_salmon_braseado.jpeg"],
       isContainsRawFish: true, allergens: ["fish", "shellfish", "sesame"],
     },
     {
@@ -236,21 +236,27 @@ async function main() {
       isContainsRawFish: true, allergens: ["fish", "shellfish", "sesame"],
     },
     {
-      name: "Uramaki de Camarão (Ebi) - 8 peças", slug: "uramaki-camarao", categorySlug: "uramaki",
+      name: "Uramaki de Camarão  - 8 peças", slug: "uramaki-camarao", categorySlug: "uramaki",
       description: "Rolo de arroz com camarão cozido, abacate, pepino e queijo Philadelphia.",
       price: 7.00, images: ["/Menu/uramaki/uramaki_camarao.jpeg"],
+      isContainsRawFish: true, allergens: ["fish", "shellfish", "sesame"],
+    },
+     {
+      name: "Uramaki ebi tempura  - 8 peças", slug: "uramaki-ebi", categorySlug: "uramaki",
+      description: "Rolo de arroz com ebi tempura, abacate e queijo Philadelphia.",
+      price: 6.50, images: ["/Menu/uramaki/uramaki_ebi.jpeg"],
       isContainsRawFish: true, allergens: ["fish", "shellfish", "sesame"],
     },
     {
       name: "California de Delícias do Mar - 8 peças", slug: "uramaki-delicia", categorySlug: "uramaki",
       description: "Rolo de arroz com delícias do mar.",
-      price: 7.50, images: ["/Menu/uramaki/uramaki_delicia_domar.jpeg"],
+      price: 7.00, images: ["/Menu/uramaki/uramaki_delicia_domar.jpeg"],
       isContainsRawFish: true, allergens: ["fish", "shellfish", "sesame"],
     },
     {
       name: "Spicy Salmon Roll - 8 peças", slug: "spicy-salmon-roll", categorySlug: "uramaki",
       description: "Rolo de arroz com salmão picante",
-      price: 7.50, images: ["/Menu/uramaki/spicy_roll.png"],
+      price: 7.50, images: ["/Menu/uramaki/spicy_roll.jpeg"],
       isContainsRawFish: true, allergens: ["fish", "shellfish", "sesame"],
       spiceLevel: SpiceLevel.MILD,
     },
@@ -263,7 +269,7 @@ async function main() {
     {
       name: "Vegan Roll - 8 peças", slug: "vegan-roll", categorySlug: "uramaki",
       description: "Rolo de arroz vegano",
-      price: 6.00, images: ["/Menu/uramaki/example.jpg"],
+      price: 6.00, images: ["/Menu/uramaki/vegan.jpeg"],
       isVegetarian: true, isVegan: true,
       allergens: ["sesame"], spiceLevel: SpiceLevel.NONE,
     },
@@ -272,25 +278,25 @@ async function main() {
     {
       name: "Temaki Salmão", slug: "salmon-temaki", categorySlug: "temaki",
       description: "Cone enrolado à mão com salmão",
-      price: 5.60, images: ["/Menu/temaki/Temaki-salmon.jpg"],
+      price: 5.00, images: ["/Menu/temaki/Temaki-salmon.jpg"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Temaki Atum", slug: "temaki-atun", categorySlug: "temaki",
       description: "Cone enrolado à mão com atum",
-      price: 8.00, images: ["/Menu/temaki/Temaki-atum.jpg"],
+      price: 6.00, images: ["/Menu/temaki/Temaki-atum.jpg"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Temaki Salmão e Philadelphia", slug: "salmon-temaki-philadelphia", categorySlug: "temaki",
       description: "Cone enrolado à mão com salmão e Philadelphia",
-      price: 6.30, images: ["/Menu/temaki/Temaki-salmon-philadelphia.jpg"],
+      price: 5.50, images: ["/Menu/temaki/Temaki-salmon-philadelphia.jpg"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Temaki Vegetariano", slug: "vegeterian-temaki", categorySlug: "temaki",
       description: "Cone enrolado à mão vegetariano",
-      price: 5.00, images: ["/Menu/temaki/temaki-veggie.jpeg"],
+      price: 4.50, images: ["/Menu/temaki/temaki-veggie.jpeg"],
       isVegetarian: true, isVegan: true,
       allergens: [], spiceLevel: SpiceLevel.NONE,
     },
@@ -311,9 +317,9 @@ async function main() {
       isFeatured: true,
     },
     {
-      name: "Gunkan Wakame - 2 peças", slug: "wakami-gunkan", categorySlug: "gunkan",
+      name: "Gunkan Wakami - 2 peças", slug: "wakami-gunkan", categorySlug: "gunkan",
       description: "Wakame sobre arroz, envolto em nori",
-      price: 2.50, images: ["/Menu/gunkan/gunkan_wakami.png"],
+      price: 2.20, images: ["/Menu/gunkan/gunkan_wakami.png"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
       isFeatured: true,
     },
@@ -328,7 +334,7 @@ async function main() {
     {
       name: "Gunkan Envolto em Salmão com Atum - 2 peças", slug: "gunkan-tuna-topping", categorySlug: "gunkan",
       description: "Atum sobre arroz, envolto em salmão",
-      price: 5.00, images: ["/Menu/gunkan/gunkan-atum-with-salmon-roll.jpg"],
+      price: 3.50, images: ["/Menu/gunkan/gunkan-atum-with-salmon-roll.jpg"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
       isFeatured: true,
     },
@@ -342,14 +348,14 @@ async function main() {
     {
       name: "Gunkan Envolto em Salmão com Salmão Braseado - 2 peças", slug: "gunkan-braised-salmon", categorySlug: "gunkan",
       description: "Salmão braseado sobre arroz, envolto em salmão",
-      price: 3.90, images: ["/Menu/gunkan/gunkan-salmon-braseado.jpg"],
+      price: 3.20, images: ["/Menu/gunkan/gunkan-salmon-braseado.jpg"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
       isFeatured: true,
     },
     {
       name: "Gunkan Envolto em Salmão com Philadelphia - 2 peças", slug: "gunkan-philadelphia-topping", categorySlug: "gunkan",
       description: "Philadelphia sobre arroz, envolto em salmão",
-      price: 2.60, images: ["/Menu/gunkan/gunkan-philadelphia-with-salmon-roll.jpg"],
+      price: 2.50, images: ["/Menu/gunkan/gunkan-philadelphia-with-salmon-roll.jpg"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
       isFeatured: true,
     },
@@ -358,28 +364,28 @@ async function main() {
     {
       name: "Sashimi Salmão - 5 peças", slug: "salmon-sashimi", categorySlug: "sashimi",
       description: "Fatias de salmão fresco premium",
-      price: 4.00, images: ["/Menu/sashimi/sashimi-salmon.jpg"],
+      price: 4.50, images: ["/Menu/sashimi/sashimi-salmon.jpg"],
       isContainsRawFish: true, isGlutenFree: true, allergens: ["fish"],
       spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Sashimi Atum - 5 peças", slug: "tuna-sashimi", categorySlug: "sashimi",
       description: "Fatias de atum fresco premium",
-      price: 7.00, images: ["/Menu/sashimi/sashimi-tuna.jpg"],
+      price: 5.50, images: ["/Menu/sashimi/sashimi-tuna.jpg"],
       isContainsRawFish: true, isGlutenFree: true, allergens: ["fish"],
       spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Sashimi Salmão Braseado - 5 peças", slug: "braised-salmon-sashimi", categorySlug: "sashimi",
       description: "Fatias de salmão braseado",
-      price: 5.00, images: ["/Menu/sashimi/sashimi_salmao_braseado.png"],
+      price: 4.80, images: ["/Menu/sashimi/sashimi_salmao_braseado.png"],
       isContainsRawFish: true, isGlutenFree: true, allergens: ["fish"],
       spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Sashimi Polvo - 5 peças", slug: "octopus-sashimi", categorySlug: "sashimi",
       description: "Fatias de polvo premium",
-      price: 6.50, images: ["/Menu/sashimi/sashimi-octopus.jpg"],
+      price: 5.00, images: ["/Menu/sashimi/sashimi-octopus.jpg"],
       isContainsRawFish: true, isGlutenFree: true, allergens: ["fish"],
       spiceLevel: SpiceLevel.NONE,
     },
@@ -388,13 +394,13 @@ async function main() {
     {
       name: "Uramaki de Salmão (Hot) - 8 peças", slug: "uramaki-salmon-hot", categorySlug: "hot-rolls",
       description: "Rolo de salmão frito",
-      price: 9.50, images: ["/Menu/hot-rolls/clifornia_hot_roll.png"],
+      price: 8.00, images: ["/Menu/hot-rolls/clifornia_hot_roll.png"],
       allergens: ["shellfish", "gluten", "egg", "soy"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Hosomaki de Salmão (Hot) - 8 peças", slug: "hosomaki-salmon-hot", categorySlug: "hot-rolls",
       description: "Rolo de salmão frito",
-      price: 8.00, images: ["/Menu/hot-rolls/hosomaki_hot_roll.jpg"],
+      price: 7.00, images: ["/Menu/hot-rolls/hosomaki_hot_roll.jpg"],
       allergens: ["shellfish", "gluten", "egg", "soy"], spiceLevel: SpiceLevel.NONE,
     },
 
@@ -402,43 +408,43 @@ async function main() {
     {
       name: "Sopa", slug: "miso-sopa", categorySlug: "hot-starters",
       description: "Sopa de miso",
-      price: 4.50, images: ["/Menu/hot-starters/miso-sopa.jpeg"],
+      price: 3.50, images: ["/Menu/hot-starters/miso-sopa.jpeg"],
       allergens: ["shellfish", "gluten", "egg", "soy"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Ebi Tempura - 4 peças", slug: "ebi-tempura", categorySlug: "hot-starters",
       description: "Camarão empanado com tentsuyu",
-      price: 6.50, images: ["/Menu/hot-starters/ebi-tempura.jpeg"],
+      price: 4.00, images: ["/Menu/hot-starters/ebi-tempura.jpeg"],
       allergens: ["gluten", "soy"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Crepes de Vegetais - 4 peças", slug: "crepe", categorySlug: "hot-starters",
       description: "Crepes vegetarianas",
-      price: 5.00, images: ["/Menu/hot-starters/crepe.jpeg"],
+      price: 3.00, images: ["/Menu/hot-starters/crepe.jpeg"],
       allergens: ["shellfish", "gluten", "egg", "soy"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Edamame com Sal Marinho", slug: "edamame", categorySlug: "hot-starters",
       description: "Edamame cozido com sal",
-      price: 4.80, images: ["/Menu/hot-starters/edamame.png"],
+      price: 4.00, images: ["/Menu/hot-starters/edamame.png"],
       allergens: ["shellfish", "gluten", "egg", "soy"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Gyozas de Vegetais - 5 peças", slug: "gyoza-veggie", categorySlug: "hot-starters",
       description: "Gyozas vegetarianas com molho ponzu",
-      price: 5.50, images: ["/Menu/hot-starters/gyoza_veggie.png"],
+      price: 4.50, images: ["/Menu/hot-starters/gyoza_veggie.png"],
       allergens: ["gluten", "soy", "sesame"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Gyozas de Frango - 5 peças", slug: "gyoza", categorySlug: "hot-starters",
       description: "Gyozas de frango com molho ponzu",
-      price: 6.00, images: ["/Menu/hot-starters/gyoza.jpg"],
+      price: 5.00, images: ["/Menu/hot-starters/gyoza.jpg"],
       allergens: ["gluten", "soy", "sesame"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Hot Roll - 4 peças", slug: "hot-roll-4pc", categorySlug: "hot-starters",
       description: "Rolo frito",
-      price: 5.00, images: ["/Menu/hot-starters/hot-roll.jpg"],
+      price: 3.50, images: ["/Menu/hot-starters/hot-roll.jpg"],
       allergens: ["shellfish", "gluten", "egg", "soy"], spiceLevel: SpiceLevel.NONE,
     },
 
@@ -452,7 +458,7 @@ async function main() {
     {
       name: "Sunomono", slug: "sunomono-salad", categorySlug: "cold-starters",
       description: "Pepino marinado com sésamo e gengibre",
-      price: 5.00, images: ["/Menu/cold-starters/sunomono.png"],
+      price: 3.00, images: ["/Menu/cold-starters/sunomono.png"],
       isVegetarian: true, isVegan: true, allergens: ["sesame", "soy"],
     },
     {
@@ -466,32 +472,19 @@ async function main() {
     {
       name: "Ramen de Frango", slug: "chicken-ramen", categorySlug: "ramen",
       description: "Ramen de frango",
-      price: 12.50, images: ["/Menu/ramen/example.jpg"],
+      price: 10.50, images: ["/Menu/ramen/example.jpg"],
       allergens: ["gluten", "soy", "sesame"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Ramen Vegetariano", slug: "veggie-ramen", categorySlug: "ramen",
       description: "Ramen vegetariano",
-      price: 12.00, images: ["/Menu/ramen/example.jpg"],
+      price: 10.00, images: ["/Menu/ramen/example.jpg"],
       isVegetarian: true, allergens: ["gluten", "soy", "sesame"],
       spiceLevel: SpiceLevel.NONE,
     },
 
     // ---------- POKÉ ----------
-    {
-      name: "Poké Ginza", slug: "poke-ginza", categorySlug: "poke-bowl",
-      description: "Salmão, sunomono, abacate, manga, camarão ebi e edamame",
-      price: 9.90, images: ["/Menu/poke-bowl/example.jpg"],
-      isContainsRawFish: true, allergens: ["fish", "soy", "sesame"], spiceLevel: SpiceLevel.NONE,
-    },
-    {
-      name: "Poké Vegan", slug: "poke-vegan", categorySlug: "poke-bowl",
-      description: "Tofu, cogumelos shiitake, manga, sunomono, abacate e edamame",
-      price: 9.00, images: ["/Menu/poke-bowl/example.jpg"],
-      isVegetarian: true, isVegan: true,
-      allergens: ["soy", "sesame"], spiceLevel: SpiceLevel.NONE,
-    },
-
+    
     // ---------- DESSERTS ----------
     {
       name: "Mochi Caramelo e Amêndoa", slug: "mochi-caramelo", categorySlug: "desserts",
@@ -502,19 +495,19 @@ async function main() {
     {
       name: "Mochi Limão", slug: "mochi-limao", categorySlug: "desserts",
       description: "Mochi de limão",
-      price: 4.00, images: ["/Menu/desserts/mochi_lemon.png"],
+      price: 3.00, images: ["/Menu/desserts/mochi_lemon.png"],
       isVegetarian: true, allergens: ["milk"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Mochi Maracujá", slug: "mochi-maracuja", categorySlug: "desserts",
       description: "Mochi de maracujá",
-      price: 4.00, images: ["/Menu/desserts/mochi_maracuja.png"],
+      price: 3.00, images: ["/Menu/desserts/mochi_maracuja.png"],
       isVegetarian: true, allergens: ["milk"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Petit Gâteau", slug: "petit-gateau", categorySlug: "desserts",
       description: "Petit gâteau",
-      price: 4.00, images: ["/Menu/desserts/petit_gateau.png"],
+      price: 3.00, images: ["/Menu/desserts/petit_gateau.png"],
       isVegetarian: true, allergens: ["milk", "gluten", "egg"],
       spiceLevel: SpiceLevel.NONE,
     },

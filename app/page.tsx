@@ -75,23 +75,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ==================== DISCOUNT BANNER ==================== */}
-      <section className="bg-ginza-gold text-ginza-black py-4">
-        <div className="container-ginza text-center flex flex-col items-center justify-center space-y-1">
-          <p className="font-bold text-sm md:text-base uppercase tracking-wider">
-            10% de desconto em takeaway ou Pickup order
-          </p>
-          <p className="font-semibold text-xs md:text-sm">
-            5% de desconto em refeições no local
-          </p>
-          <p className="font-bold text-xs md:text-sm mt-1">
-            Estudantes: 15% de desconto apenas em refeições no local
-          </p>
-          <p className="text-[10px] md:text-xs mt-2 opacity-80">
-            Oferta de 4 peças de hosomaki hot roll em encomendas superiores a 30 €
-          </p>
-        </div>
-      </section>
+     
 
       {/* ==================== QUICK INFO ==================== */}
       <section className="bg-ginza-cream border-b border-ginza-gold/20">
