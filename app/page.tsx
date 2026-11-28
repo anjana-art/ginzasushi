@@ -1,11 +1,25 @@
-// app/page.tsx
-import Link from "next/link";
-import { Clock, MapPin, Truck, Phone, Utensils, ChevronDown } from "lucide-react";
-import { prisma } from "@/lib/prisma";
-import { SITE } from "@/lib/constants";
-import { formatPrice } from "@/lib/utils";
-import { QuickAddButton } from "@/components/menu/QuickAddButton";
 import Image from "next/image";
+import Link from "next/link";
+import { ChevronDown, MapPin, Phone, Truck, Utensils } from "lucide-react";
+import { QuickAddButton } from "@/components/menu/QuickAddButton";
+import { SITE } from "@/lib/constants";
+import { prisma } from "@/lib/prisma";
+import { formatPrice } from "@/lib/utils";
+
+const deliveryPlatforms = [
+  {
+    label: "Pedir na Glovo",
+    href: "https://glovoapp.com/pt/pt/lisboa/stores/sushi-ginza-lis",
+  },
+  {
+    label: "Pedir no Uber Eats",
+    href: "https://www.ubereats.com/pt/store/sushi-ginza/aUA1cPxVWcuBwgFxzPFpgw",
+  },
+  {
+    label: "Pedir no Bolt Food",
+    href: "https://new-food.bolt.eu/en/386-lisbon/restaurant/5662895-sushi-ginza",
+  },
+];
 
 export default async function HomePage() {
   const featured = await prisma.menuItem.findMany({
@@ -21,267 +35,325 @@ export default async function HomePage() {
     orderBy: { createdAt: "desc" },
   });
 
-  // Fetch categories and filter out Special Rolls and Bento
-  const allCategories = await prisma.category.findMany({
-    where: { isActive: true },
-    orderBy: { sortOrder: "asc" },
-  });
+     const categories = await prisma.category.findMany({
+  where: {
+    isActive: true,
+    slug: { notIn: ["special-rolls", "special-roll", "bento", "ramen"] },
+  },
+  orderBy: { sortOrder: "asc" },
+});
 
-  const categories = allCategories.filter(
-    (cat) => !["special-rolls", "bento"].includes(cat.slug)
-  );
+console.log("VISIBLE CATEGORIES:", categories.map(c => c.slug));
 
   return (
-    <div className="bg-white">
-      {/* ==================== HERO ==================== */}
-      <section className="relative bg-white overflow-hidden border-b border-ginza-gold/30">
-        <div className="container-ginza relative py-20 md:py-28 grid md:grid-cols-2 gap-12 items-center">
-          <div>
-            <p className="text-ginza-gold uppercase text-xs tracking-[0.35em] mb-4 font-medium">
-              銀座 · New Spot in Lisbon
-            </p>
-            <h1 className="text-4xl md:text-6xl font-serif font-bold leading-tight mb-6 text-ginza-black">
-              Fresh &amp; Quality
-              <br />
-              <span className="text-ginza-gold">Sushi.</span>
+    <div lang="pt-PT" className="bg-white text-ginza-black">
+      {/* Hero */}
+      <section className="border-b border-ginza-gold/30">
+        <div className="container-ginza grid items-center gap-8 py-8 sm:py-12 md:grid-cols-2 lg:gap-14 lg:py-20">
+          <div className="min-w-0">
+            <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+              Sushi fresco e de{" "}
+              <span className="text-[#8a5e20]">qualidade</span>
             </h1>
-            <div className="w-20 h-[2px] bg-ginza-gold mb-6" />
-            <p className="text-lg text-ginza-grey mb-8 max-w-lg leading-relaxed">
-             {SITE.description}
+
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-ginza-grey sm:text-lg">
+              Visite o Ginza Sushi &amp; Bar em Lisboa, encomende por telefone
+              para recolha ou peça sushi ao domicílio.
             </p>
-            <div className="flex flex-wrap gap-4">
-              <a href={`tel:${SITE.phone}`} className="btn-primary">
-                <Phone size={16} />
-                Call to Order
+
+            <p className="mt-5 max-w-lg rounded-r-lg border-l-4 border-[#d47777] bg-[#fff1f0] px-4 py-3 text-sm leading-relaxed text-[#711f25] sm:text-base">
+              <strong>10% de desconto</strong> para estudantes e em pedidos de
+              takeaway ou para recolha.
+            </p>
+
+            <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
+              <a
+                href={`tel:${SITE.phone}`}
+                className="btn-primary min-h-11 justify-center text-center"
+              >
+                <Phone size={16} aria-hidden="true" />
+                Encomendar por telefone
               </a>
-              <Link href="/menu" className="btn-secondary">
-                View Menu
+
+              <Link
+                href="/menu"
+                className="btn-secondary min-h-11 justify-center text-center"
+              >
+                Ver menu
               </Link>
+
+              <a
+                href="#entrega"
+                className="btn-secondary min-h-11 justify-center text-center"
+              >
+                <Truck size={16} aria-hidden="true" />
+                Pedir ao domicílio
+              </a>
             </div>
           </div>
-          {/* ── Feature image: now visible on all screens ── */}
-          <div className="relative aspect-square w-full max-w-md mx-auto md:max-w-none">
-            <div className="absolute inset-0 border-2 border-ginza-gold translate-x-4 translate-y-4" />
-            <div className="relative w-full h-full overflow-hidden">
-              <Image
-                src="/Menu/combinado/background_ginza.jpeg"
-                alt="Fresh sushi platter"
-                fill
-                className="object-cover"
-                priority
-              />
+
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-ginza-gold/40 bg-ginza-cream md:aspect-square">
+            <Image
+              src="/Menu/combinado/background_ginza.jpeg"
+              alt="Combinado de sushi fresco do Ginza"
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+              priority
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Informações práticas */}
+      <section className="border-b border-ginza-gold/20 bg-ginza-cream">
+        <div className="container-ginza grid gap-5 py-6 text-sm sm:grid-cols-2 lg:grid-cols-4">
+          <div className="flex items-start gap-3">
+            <Utensils
+              size={21}
+              className="mt-0.5 shrink-0 text-[#8a5e20]"
+              aria-hidden="true"
+            />
+            <div>
+              <p className="font-semibold">No restaurante</p>
+              <p className="mt-1 text-ginza-grey">
+                8–10 lugares no interior · 8–10 na esplanada
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3">
+            <Phone
+              size={21}
+              className="mt-0.5 shrink-0 text-[#8a5e20]"
+              aria-hidden="true"
+            />
+            <div>
+              <p className="font-semibold">Takeaway e recolha</p>
+              <p className="mt-1 text-ginza-grey">Encomendas por telefone</p>
+            </div>
+          </div>
+
+          <a href="#entrega" className="group flex items-start gap-3">
+            <Truck
+              size={21}
+              className="mt-0.5 shrink-0 text-[#8a5e20]"
+              aria-hidden="true"
+            />
+            <div>
+              <p className="font-semibold group-hover:underline">
+                Entrega ao domicílio
+              </p>
+              <p className="mt-1 text-ginza-grey">Glovo · Uber Eats · Bolt Food</p>
+            </div>
+          </a>
+
+          <div className="flex items-start gap-3">
+            <MapPin
+              size={21}
+              className="mt-0.5 shrink-0 text-[#8a5e20]"
+              aria-hidden="true"
+            />
+            <div>
+              <p className="font-semibold">Local de recolha</p>
+              <p className="mt-1 text-ginza-grey">
+                Rua Luciano Cordeiro 23B, 1150-212 Lisboa
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-     
+      {/* Plataformas de entrega */}
+      <section
+        id="entrega"
+        aria-labelledby="entrega-titulo"
+        className="container-ginza scroll-mt-24 pt-8 sm:pt-12"
+      >
+        <div className="rounded-xl border border-[#f0d0cd] bg-[#fff1f0] p-5 sm:p-7 lg:flex lg:items-center lg:justify-between lg:gap-6">
+          <h2
+            id="entrega-titulo"
+            className="flex items-center gap-3 font-serif text-2xl font-bold"
+          >
+            <Truck
+              size={22}
+              className="shrink-0 text-[#8b3038]"
+              aria-hidden="true"
+            />
+            Entrega ao domicílio
+          </h2>
 
-      {/* ==================== QUICK INFO ==================== */}
-      <section className="bg-ginza-cream border-b border-ginza-gold/20">
-        <div className="container-ginza py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 border-2 border-ginza-gold flex items-center justify-center text-ginza-gold shrink-0">
-              <Utensils size={22} />
-            </div>
-            <div>
-              <p className="font-semibold text-ginza-black">Dine In</p>
-              <p className="text-ginza-grey">8–10 indoors · 8–10 outdoors</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 border-2 border-ginza-gold flex items-center justify-center text-ginza-gold shrink-0">
-              <Phone size={22} />
-            </div>
-            <div>
-              <p className="font-semibold text-ginza-black">Takeaway &amp; Pickup</p>
-              <p className="text-ginza-grey">Order by phone call</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 border-2 border-ginza-gold flex items-center justify-center text-ginza-gold shrink-0">
-              <Truck size={22} />
-            </div>
-            <div>
-              <p className="font-semibold text-ginza-black">Online Delivery</p>
-              <p className="text-ginza-grey">Uber Eats · Glovo · Bolt</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 border-2 border-ginza-gold flex items-center justify-center text-ginza-gold shrink-0">
-              <MapPin size={22} />
-            </div>
-            <div>
-              <p className="font-semibold text-ginza-black">Pickup Point</p>
-              <p className="text-ginza-grey">Rua Luciano Cordeiro 23B, 1150-212 Lisbon</p>
-            </div>
+          <div className="mt-4 grid gap-3 sm:flex sm:flex-wrap lg:mt-0">
+            {deliveryPlatforms.map(({ label, href }) => (
+              <a
+                key={label}
+                href={href}
+                className="btn-secondary min-h-11 justify-center bg-white text-center"
+              >
+                {label}
+              </a>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ==================== DELIVERY NOTICE ==================== */}
-      <section className="container-ginza pt-12">
-        <div className="bg-ginza-cream border border-ginza-gold/40 p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-4">
-          <div className="flex items-center gap-3">
-            <Clock size={24} className="text-ginza-gold shrink-0" />
-            <p className="font-semibold text-ginza-black">
-              Own delivery within 1.5 km — launching soon
-            </p>
-          </div>
-          <p className="text-sm text-ginza-grey md:ml-auto">
-            Not available yet. In the meantime, order through Uber Eats, Glovo, or Bolt.
-          </p>
-        </div>
-      </section>
-
-      {/* ==================== CATEGORIES ==================== */}
-      <section className="container-ginza py-20">
-        <div className="text-center mb-12">
-          <h2 className="section-title">Browse by Category</h2>
-          <div className="gold-divider w-24 mx-auto mt-4" />
+      {/* Categorias */}
+      <section className="container-ginza py-10 sm:py-16">
+        <div className="mb-6 text-center sm:mb-10">
+          <h2 className="section-title">Menu por categoria</h2>
+          <div className="gold-divider mx-auto mt-4 w-24" />
           <p className="section-subtitle mt-4">
-            From classic nigiri to chef's specials
+            Dos nigiris clássicos às especialidades do chef
           </p>
         </div>
 
-        {/* ── Mobile Dropdown (Visible only on small screens) ── */}
-        <div className="md:hidden w-full mb-6">
-          <details className="group border border-ginza-grey-light bg-white">
-            <summary className="flex items-center justify-between p-4 cursor-pointer list-none font-serif text-ginza-black">
-              <span>Select a Category</span>
-              <ChevronDown className="w-5 h-5 text-ginza-gold group-open:rotate-180 transition-transform" />
-            </summary>
-            <div className="flex flex-col border-t border-ginza-grey-light">
-              {categories.map((cat) => (
-                <Link
-                  key={cat.id}
-                  href={`/menu?category=${cat.slug}`}
-                  className="px-4 py-3 border-b border-ginza-grey-light last:border-0 hover:bg-ginza-cream text-ginza-black"
-                >
-                  {cat.name}
-                </Link>
-              ))}
-            </div>
-          </details>
-        </div>
+        <details className="group rounded-lg border border-ginza-grey-light bg-white md:hidden">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-serif">
+            <span>Escolher uma categoria</span>
+            <ChevronDown
+              className="h-5 w-5 shrink-0 text-[#8a5e20] transition-transform group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
 
-        {/* ── Desktop Category pills (Hidden on mobile) ── */}
-        <div className="hidden md:flex flex-wrap justify-center gap-4">
+          <div className="flex flex-col border-t border-ginza-grey-light">
+            {categories.map((cat) => (
+              <Link
+                key={cat.id}
+                href={`/menu?category=${cat.slug}`}
+                className="border-b border-ginza-grey-light px-4 py-3 last:border-0 hover:bg-ginza-cream"
+              >
+                {cat.name}
+              </Link>
+            ))}
+          </div>
+        </details>
+
+        <div className="hidden flex-wrap justify-center gap-4 md:flex">
           {categories.map((cat) => (
             <Link
               key={cat.id}
               href={`/menu?category=${cat.slug}`}
-              className="group p-6 bg-white border border-ginza-grey-light hover:border-ginza-gold text-center transition-all flex-1 min-w-[140px]"
+              className="min-w-[140px] flex-1 rounded-lg border border-ginza-grey-light bg-white p-5 text-center font-serif text-lg transition-colors hover:border-ginza-gold hover:text-[#8a5e20]"
             >
-              <p className="text-lg font-serif text-ginza-black group-hover:text-ginza-gold transition-colors">
-                {cat.name}
-              </p>
+              {cat.name}
             </Link>
           ))}
         </div>
       </section>
 
-      {/* ==================== FEATURED ITEMS ==================== */}
+      {/* Sugestões do chef */}
       {featured.length > 0 && (
-        <section className="bg-ginza-cream py-20 border-y border-ginza-gold/20">
+        <section className="border-y border-ginza-gold/20 bg-ginza-cream py-10 sm:py-16">
           <div className="container-ginza">
-            <div className="text-center mb-12">
-              <h2 className="section-title">Chef's Picks</h2>
-              <div className="gold-divider w-24 mx-auto mt-4" />
-              <p className="section-subtitle mt-4">
-                Hand-selected favourites from our kitchen
-              </p>
+            <div className="mb-6 text-center sm:mb-10">
+              <h2 className="section-title">Sugestões do chef</h2>
+              <div className="gold-divider mx-auto mt-4 w-24" />
             </div>
 
-            {/* Grid changed to 2 columns on mobile */}
-            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
               {featured.map((item) => (
-                <Link
+                <article
                   key={item.id}
-                  href={`/menu/${item.slug}`}
-                  className="group bg-white border border-ginza-grey-light hover:border-ginza-gold transition-all overflow-hidden flex flex-col"
+                  className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-ginza-grey-light bg-white transition-colors hover:border-ginza-gold"
                 >
-                  <div className="relative aspect-square md:aspect-[4/3] bg-ginza-cream overflow-hidden">
-                    {item.images[0] ? (
-                      <Image
-                        src={item.images[0]}
-                        alt={item.name}
-                        fill
-                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    ) : (
-                      <div className="absolute inset-0 flex items-center justify-center text-5xl">
-                        🍣
-                      </div>
-                    )}
-                  </div>
-                  <div className="p-4 md:p-6 flex flex-col flex-1">
-                    <p className="text-[9px] md:text-[10px] uppercase tracking-[0.2em] md:tracking-[0.3em] text-ginza-gold mb-1 md:mb-2 line-clamp-1">
-                      {item.category.name}
-                    </p>
-                    <h3 className="font-serif text-base md:text-xl font-bold mb-1 md:mb-2 text-ginza-black group-hover:text-ginza-gold transition-colors line-clamp-2">
-                      {item.name}
-                    </h3>
-                    <p className="text-xs md:text-sm text-ginza-grey line-clamp-2 mb-2 md:mb-4 leading-relaxed flex-1">
-                      {item.description}
-                    </p>
-                    <div className="flex flex-col md:flex-row md:items-center justify-between pt-2 md:pt-3 border-t border-ginza-grey-light gap-2">
-                      <p className="font-serif font-bold text-ginza-black text-sm md:text-lg leading-none">
-                        {formatPrice(item.price)}
-                      </p>
-                      <QuickAddButton
-                        menuItemId={item.id}
-                        name={item.name}
-                        price={Number(item.price)}
-                        image={item.images[0]}
-                        hasOptions={(item.options?.length ?? 0) > 0}
-                        slug={item.slug}
-                      />
+                  <Link
+                    href={`/menu/${item.slug}`}
+                    className="group flex flex-1 flex-col"
+                  >
+                    <div className="relative aspect-square overflow-hidden bg-white md:aspect-[4/3]">
+                      {item.images[0] ? (
+                        <Image
+                          src={item.images[0]}
+                          alt={item.name}
+                          fill
+                          sizes="(max-width: 1023px) 50vw, 33vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div
+                          className="absolute inset-0 flex items-center justify-center text-4xl"
+                          aria-hidden="true"
+                        >
+                          🍣
+                        </div>
+                      )}
                     </div>
+
+                    <div className="px-3 pb-2 pt-3 sm:px-5 sm:pt-5">
+                      <p className="mb-1 line-clamp-1 text-[10px] font-medium uppercase tracking-wide text-[#8a5e20]">
+                        {item.category.name}
+                      </p>
+                      <h3 className="line-clamp-2 font-serif text-base font-bold leading-snug group-hover:text-[#8a5e20] sm:text-xl">
+                        {item.name}
+                      </h3>
+                      <p className="mt-2 hidden text-sm leading-relaxed text-ginza-grey sm:line-clamp-2">
+                        {item.description}
+                      </p>
+                    </div>
+                  </Link>
+
+                  <div className="mx-3 flex flex-col gap-2 border-t border-ginza-grey-light pb-3 pt-2 sm:mx-5 sm:pb-5 lg:flex-row lg:items-center lg:justify-between">
+                    <p className="font-serif text-sm font-bold sm:text-lg">
+                      {formatPrice(item.price)}
+                    </p>
+                    <QuickAddButton
+                      menuItemId={item.id}
+                      name={item.name}
+                      price={Number(item.price)}
+                      image={item.images[0]}
+                      hasOptions={item.options.length > 0}
+                      slug={item.slug}
+                    />
                   </div>
-                </Link>
+                </article>
               ))}
             </div>
 
-            <div className="text-center mt-12">
-              <Link href="/menu" className="btn-primary">
-                View Full Menu
+            <div className="mt-8 text-center">
+              <Link href="/menu" className="btn-primary min-h-11 justify-center">
+                Ver menu completo
               </Link>
             </div>
           </div>
         </section>
       )}
 
-      {/* ==================== CTA ==================== */}
-      <section className="container-ginza py-20">
-        <div className="bg-ginza-black text-white p-12 md:p-16 text-center relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-ginza-gold" />
-          <div className="absolute top-0 right-0 w-16 h-16 border-t-2 border-r-2 border-ginza-gold" />
-          <div className="absolute bottom-0 left-0 w-16 h-16 border-b-2 border-l-2 border-ginza-gold" />
-          <div className="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-ginza-gold" />
-
-          <h2 className="text-3xl md:text-4xl font-serif font-bold mb-4">
-            Hungry? <span className="text-ginza-gold">Order now.</span>
+      {/* Encomendar */}
+      <section className="container-ginza py-10 sm:py-16">
+        <div className="rounded-xl border border-ginza-gold/40 bg-ginza-black px-5 py-8 text-center text-white sm:px-10 sm:py-12">
+          <h2 className="font-serif text-3xl font-bold sm:text-4xl">
+            Apetece-lhe sushi?{" "}
+            <span className="text-ginza-gold">Encomende já.</span>
           </h2>
-          <p className="text-white/70 mb-8 max-w-xl mx-auto">
-            Call to order for takeaway and pickup at Rua Luciano Cordeiro 23B,
-            1150-212 Lisbon. Or find us on Uber Eats, Glovo, and Bolt.
+
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
+            Ligue para encomendar e recolha o seu pedido na Rua Luciano Cordeiro
+            23B, 1150-212 Lisboa.
           </p>
-          <div className="flex flex-wrap gap-4 justify-center">
+
+          <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap sm:justify-center">
             <a
               href={`tel:${SITE.phone}`}
-              className="inline-flex items-center gap-2 justify-center bg-ginza-gold text-ginza-black border-2 border-ginza-gold hover:bg-transparent hover:text-ginza-gold transition-all py-3 px-8 font-semibold tracking-wide"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-ginza-gold bg-ginza-gold px-5 py-3 font-semibold text-ginza-black"
             >
-              <Phone size={16} />
+              <Phone size={16} aria-hidden="true" />
               {SITE.phoneDisplay}
             </a>
+
             <Link
               href="/menu"
-              className="inline-flex items-center justify-center border-2 border-white text-white hover:border-ginza-gold hover:text-ginza-gold transition-all py-3 px-8 font-semibold tracking-wide"
+              className="inline-flex min-h-11 items-center justify-center rounded-md border border-white/60 px-5 py-3 font-semibold hover:border-ginza-gold hover:text-ginza-gold"
             >
-              View Menu
+              Ver menu
             </Link>
+
+            <a
+              href="#entrega"
+              className="inline-flex min-h-11 items-center justify-center rounded-md border border-white/60 px-5 py-3 font-semibold hover:border-ginza-gold hover:text-ginza-gold"
+            >
+              Pedir ao domicílio
+            </a>
           </div>
         </div>
       </section>

@@ -66,7 +66,7 @@ async function main() {
     {
       name: "Bento Box - 16 peças", slug: "ginza-bento-box", categorySlug: "combinado",
       description: "16 Peças (8 California de salmão e abacate, 4 hosomaki de salmão e 4 hot rolls)",
-      price: 14.50, images: ["/Menu/combinado/ginza_bento_box.jpeg"],
+      price: 14.50, images: ["/Menu/combinado/ginza_bento_box.png"],
       isContainsRawFish: true, allergens: ["fish", "shellfish"], spiceLevel: SpiceLevel.NONE,
     },
     {
@@ -84,7 +84,7 @@ async function main() {
     {
       name: "Ginza Rainbow - 16 peças", slug: "ginza-rainbow", categorySlug: "combinado",
       description: "16 Peças (8 California variados, 2 nigiri de salmão, 1 nigiri de atum, 1 nigiri de camarão, 2 gunkan de salmão e 2 gunkan de abacate e manga.)",
-      price: 19.50, images: ["/Menu/combinado/ginza_rainbow.jpeg"],
+      price: 19.50, images: ["/Menu/combinado/ginza_rainbow.png"],
       isContainsRawFish: true, allergens: ["fish", "shellfish"], spiceLevel: SpiceLevel.NONE,
     },
     {
@@ -96,25 +96,25 @@ async function main() {
     {
       name: "Ginza Duo Box - 32 peças", slug: "ginza-duo-box", categorySlug: "combinado",
       description: "32 Peças (8 California de salmão e manga, 8 California de salmão e abacate, 8 hosomaki de salmão e 8 hot rolls)",
-      price: 29.50, images: ["/Menu/combinado/ginza_duo_box.jpeg"],
+      price: 29.50, images: ["/Menu/combinado/ginza_duo_box.png"],
       isContainsRawFish: true, allergens: ["fish", "shellfish"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Alma de Ginza - 20 peças", slug: "alma-de-ginza", categorySlug: "combinado",
       description: "20 peças (8 california salmão, 4 hosomaki salmão, 2 nigiri salmão, 2 nigiri atum, 2 gunkan salmão roll, 2 sashimi salmão)",
-      price: 24.00, images: ["/Menu/combinado/example.jpg"],
+      price: 24.00, images: ["/Menu/combinado/ginza_combo_20pic.png"],
       isContainsRawFish: true, allergens: ["fish", "shellfish"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Combinado Ginza - 23 peças", slug: "ginza-combo-20pic", categorySlug: "combinado",
       description: "23 Peças (8 california salmão, 4 hosomaki salmão, 2 nigiri salmão, 2 nigiri atum, 2 gunkan salmão roll, 2 sashimi salmão, 3 peças extras)",
-      price: 25.00, images: ["/Menu/combinado/ginza-combo-20pic.jpeg"],
+      price: 25.00, images: ["/Menu/combinado/ginza_combo.png"],
       isContainsRawFish: true, allergens: ["fish", "shellfish"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Combinado Ginkyoko - 48 peças", slug: "combinado-ginkyo", categorySlug: "combinado",
       description: "48 peças de seleção variada de sushi",
-      price: 42.00, images: ["/Menu/combinado/example.jpg"],
+      price: 42.00, images: ["/Menu/combinado/gintokyo_combo.png"],
       isContainsRawFish: true, allergens: ["fish", "shellfish"], spiceLevel: SpiceLevel.NONE,
     },
 
@@ -269,7 +269,7 @@ async function main() {
     {
       name: "Vegan Roll - 8 peças", slug: "vegan-roll", categorySlug: "uramaki",
       description: "Rolo de arroz vegano",
-      price: 6.00, images: ["/Menu/uramaki/vegan.jpeg"],
+      price: 6.00, images: ["/Menu/uramaki/vegan_roll.jpeg"],
       isVegetarian: true, isVegan: true,
       allergens: ["sesame"], spiceLevel: SpiceLevel.NONE,
     },
@@ -278,19 +278,19 @@ async function main() {
     {
       name: "Temaki Salmão", slug: "salmon-temaki", categorySlug: "temaki",
       description: "Cone enrolado à mão com salmão",
-      price: 5.00, images: ["/Menu/temaki/Temaki-salmon.jpg"],
+      price: 5.00, images: ["/Menu/temaki/temaki_salmon.jpeg"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Temaki Atum", slug: "temaki-atun", categorySlug: "temaki",
       description: "Cone enrolado à mão com atum",
-      price: 6.00, images: ["/Menu/temaki/Temaki-atum.jpg"],
+      price: 6.00, images: ["/Menu/temaki/temaki_atum.jpeg"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Temaki Salmão e Philadelphia", slug: "salmon-temaki-philadelphia", categorySlug: "temaki",
       description: "Cone enrolado à mão com salmão e Philadelphia",
-      price: 5.50, images: ["/Menu/temaki/Temaki-salmon-philadelphia.jpg"],
+      price: 5.50, images: ["/Menu/temaki/temaki_salmon_philadelphia.jpeg"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
     },
     {
@@ -298,6 +298,24 @@ async function main() {
       description: "Cone enrolado à mão vegetariano",
       price: 4.50, images: ["/Menu/temaki/temaki-veggie.jpeg"],
       isVegetarian: true, isVegan: true,
+      allergens: [], spiceLevel: SpiceLevel.NONE,
+    },
+    {
+      name: "Temaki Ebi", slug: "ebi-temaki", categorySlug: "temaki",
+      description: "Cone enrolado à mão com ebi tempura",
+      price: 4.50, images: ["/Menu/temaki/temaki_ebi.jpeg"],
+      allergens: [], spiceLevel: SpiceLevel.NONE,
+    },
+    {
+      name: "Temaki Camarão", slug: "camarão-temaki", categorySlug: "temaki",
+      description: "Cone enrolado à mão com Camarão cozido",
+      price: 4.50, images: ["/Menu/temaki/temaki_camarao.jpeg"],
+      allergens: [], spiceLevel: SpiceLevel.NONE,
+    },
+     {
+      name: "Temaki Misto", slug: "temaki-misto", categorySlug: "temaki",
+      description: "Cone enrolado à mão com Salmão e Atum",
+      price: 5.50, images: ["/Menu/temaki/temaki_misto.jpeg"],
       allergens: [], spiceLevel: SpiceLevel.NONE,
     },
 

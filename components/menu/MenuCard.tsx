@@ -100,14 +100,14 @@ export function MenuCard({ item }: MenuCardProps) {
             )}
           </div>
 
-          <QuickAddButton
+        {/*   <QuickAddButton
             menuItemId={item.id}
             name={item.name}
             price={price}
             image={item.images[0]}
             hasOptions={hasOptions}
             slug={item.slug}
-          />
+          /> */}
         </div>
       </div>
     </Link>
