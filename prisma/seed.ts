@@ -135,7 +135,7 @@ async function main() {
     {
       name: "Nigiri Atum - 2 peças", slug: "tuna-nigiri", categorySlug: "nigiri",
       description: "Atum premium sobre arroz temperado",
-      price: 4.50, images: ["/Menu/nigiri/nigiri-tuna.png"],
+      price: 4.50, images: ["/Menu/nigiri/nigiri_atum.jpeg"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
     },
     {
@@ -165,7 +165,7 @@ async function main() {
     {
       name: "Nigiri Colorado- 5 peças", slug: "misto-nigiri", categorySlug: "nigiri",
       description: "Seleção de cinco nigiris: salmão fresco com cebolinho, salmão braseado com molho teriyaki caseiro e sésamo, atum com tobiko preto, camarão com uma fatia de queijo braseado e polvo com tobiko vermelho",
-      price: 4.00, images: ["/Menu/nigiri/nigiri-octopus.jpg"],
+      price: 9.5, images: ["/Menu/nigiri/nigiri_misto.jpeg"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
     },
 
