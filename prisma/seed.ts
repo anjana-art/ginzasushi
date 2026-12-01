@@ -129,7 +129,7 @@ async function main() {
     {
       name: "Nigiri Salmão - 2 peças", slug: "salmon-nigiri", categorySlug: "nigiri",
       description: "Salmão fresco sobre arroz temperado",
-      price: 3.50, images: ["/Menu/nigiri/nigiri-salmon.png"],
+      price: 3.50, images: ["/Menu/nigiri/nigiri_salmon.jpeg"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
     },
     {
@@ -141,13 +141,13 @@ async function main() {
     {
       name: "Nigiri Camarão - 2 peças", slug: "shrimp-nigiri", categorySlug: "nigiri",
       description: "Camarão sobre arroz temperado",
-      price: 3.00, images: ["/Menu/nigiri/nigiri-shrimp.png"],
+      price: 3.00, images: ["/Menu/nigiri/nigiri_camarao.jpeg"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Nigiri Salmão braseado - 2 peças", slug: "braised salmon", categorySlug: "nigiri",
       description: "Salmão braseado premium sobre arroz temperado",
-      price: 3.80, images: ["/Menu/nigiri/nigiri-salmon-braseado.png"],
+      price: 3.80, images: ["/Menu/nigiri/nigiri_salmon_braseado.png"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
     },
     {
@@ -159,6 +159,12 @@ async function main() {
     {
       name: "Nigiri Polvo - 2 peças", slug: "octopus-nigiri", categorySlug: "nigiri",
       description: "Polvo premium sobre arroz temperado",
+      price: 4.00, images: ["/Menu/nigiri/nigiri-octopus.jpg"],
+      isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
+    },
+    {
+      name: "Nigiri Colorado- 5 peças", slug: "misto-nigiri", categorySlug: "nigiri",
+      description: "Seleção de cinco nigiris: salmão fresco com cebolinho, salmão braseado com molho teriyaki caseiro e sésamo, atum com tobiko preto, camarão com uma fatia de queijo braseado e polvo com tobiko vermelho",
       price: 4.00, images: ["/Menu/nigiri/nigiri-octopus.jpg"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
     },
@@ -522,9 +528,9 @@ async function main() {
     
     // Example:
      {
-       name: "Novo Roll Especial - 8 peças", slug: "novo-roll-especial", categorySlug: "novidade",
-       description: "Descrição do novo item",
-       price: 9.50, images: ["/Menu/novidade/maki-dragon.jpg"],
+       name: "Menu de Almoço - 16 peças", slug: "menu-almoco", categorySlug: "novidade",
+       description: "4 Califórnias de salmão,4 Hot rolls com cebola crocante,2 Gunkan de salmão com sésamo,2 Hosomaki de salmão,2 Hosomaki de manga,2 Hosomaki de abacate , Inclui 1 bebida à escolha — copo de vinho, imperial, refrigerante ou água e  café.",
+       price: 12.90, images: ["/Menu/novidade/menu_launch.png"],
        isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
      },
 
