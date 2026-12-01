@@ -34,8 +34,7 @@ async function main() {
     { name: "Nigiri",          slug: "nigiri",          description: "Hand-pressed sushi over rice", sortOrder: 9 },
     { name: "Gunkan",          slug: "gunkan",          description: "Battleship-style sushi", sortOrder: 10 },
     { name: "Sashimi",         slug: "sashimi",         description: "Fresh sliced raw fish", sortOrder: 11 },
-    { name: "Ramen",           slug: "ramen",           description: "Japanese noodle soups", sortOrder: 12 },
-    { name: "Poké",            slug: "poke-bowl",       description: "Poké bowls", sortOrder: 13 },
+    { name: "Novidade",        slug: "novidade",        description: "Novos pratos e criações especiais", sortOrder: 13 },
     { name: "Desserts",        slug: "desserts",        description: "Mochi, matcha cheesecake", sortOrder: 14 },
     { name: "Drinks",          slug: "drinks",          description: "Green tea, sake, soft drinks", sortOrder: 15 },
     { name: "Cocktails",       slug: "cocktails",       description: "Signature mixed drinks", sortOrder: 16 },
@@ -515,23 +514,20 @@ async function main() {
       isVegetarian: true, isVegan: true, allergens: ["sesame", "soy"],
     },
 
-    // ---------- RAMEN ----------
-    {
-      name: "Ramen de Frango", slug: "chicken-ramen", categorySlug: "ramen",
-      description: "Ramen de frango",
-      price: 10.50, images: ["/Menu/ramen/example.jpg"],
-      allergens: ["gluten", "soy", "sesame"], spiceLevel: SpiceLevel.NONE,
-    },
-    {
-      name: "Ramen Vegetariano", slug: "veggie-ramen", categorySlug: "ramen",
-      description: "Ramen vegetariano",
-      price: 10.00, images: ["/Menu/ramen/example.jpg"],
-      isVegetarian: true, allergens: ["gluten", "soy", "sesame"],
-      spiceLevel: SpiceLevel.NONE,
-    },
+   
 
-    // ---------- POKÉ ----------
+    // ---------- NOVIDADE ----------
+    // Add your new launch items here. They will appear in the "Sugestões do chef"
+    // section on the homepage (query pulls from this category).
     
+    // Example:
+     {
+       name: "Novo Roll Especial - 8 peças", slug: "novo-roll-especial", categorySlug: "novidade",
+       description: "Descrição do novo item",
+       price: 9.50, images: ["/Menu/novidade/maki-dragon.jpg"],
+       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
+     },
+
     // ---------- DESSERTS ----------
     {
       name: "Mochi Caramelo e Amêndoa", slug: "mochi-caramelo", categorySlug: "desserts",

@@ -4,7 +4,7 @@ export const SITE = {
   name: "",
   tagline: "",
   description:
-    " A new sushi spot in Lisbon. Dine in with us — we seat 8–10 guests indoors and 8–10 on our outdoor terrace. Takeaway and pickup available, order by phone. Delivery via Uber Eats, Glovo, and Bolt.",
+    " A new sushi spot in Lisbon. Dine in with us — we seat 8–10 guests indoors and 8–10 on our outdoor terrace.Price pre person 20-30 euro. Takeaway and pickup available, order by phone. Delivery via Uber Eats, Glovo, and Bolt.",
 
   phone: "211552468",
   phoneDisplay: "211552468",

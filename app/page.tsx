@@ -22,28 +22,34 @@ const deliveryPlatforms = [
 ];
 
 export default async function HomePage() {
-  const featured = await prisma.menuItem.findMany({
-    where: { isActive: true, isFeatured: true },
-    take: 6,
-    include: {
-      category: true,
-      options: {
-        where: { isActive: true },
-        select: { id: true },
-      },
-    },
-    orderBy: { createdAt: "desc" },
+  const novidadeCat = await prisma.category.findUnique({
+    where: { slug: "novidade" },
   });
 
-     const categories = await prisma.category.findMany({
-  where: {
-    isActive: true,
-    slug: { notIn: ["special-rolls", "special-roll", "bento", "ramen"] },
-  },
-  orderBy: { sortOrder: "asc" },
-});
+  const featured = novidadeCat
+    ? await prisma.menuItem.findMany({
+        where: { isActive: true, categoryId: novidadeCat.id },
+        take: 6,
+        include: {
+          category: true,
+          options: {
+            where: { isActive: true },
+            select: { id: true },
+          },
+        },
+        orderBy: { createdAt: "desc" },
+      })
+    : [];
 
-console.log("VISIBLE CATEGORIES:", categories.map(c => c.slug));
+  const categories = await prisma.category.findMany({
+    where: {
+      isActive: true,
+      slug: {
+        notIn: ["special-rolls", "special-roll", "bento", "ramen", "novidade","Poke Bowl"],
+      },
+    },
+    orderBy: { sortOrder: "asc" },
+  });
 
   return (
     <div lang="pt-PT" className="bg-white text-ginza-black">
