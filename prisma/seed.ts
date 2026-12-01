@@ -476,7 +476,7 @@ async function main() {
      {
       name: "Spicy sopa miso", slug: "miso-sopa-spicy", categorySlug: "hot-starters",
       description: "Caldo japonês de miso com alga wakame, cubos de tofu, cogumelos e cenoura, finalizado com cebolinho fresco e molho de picante",
-      price: 3.60, images: ["/Menu/hot-starters/miso-sopa.jpeg"],
+      price: 3.60, images: ["/Menu/hot-starters/spicy_miso_sopa.png"],
       allergens: ["shellfish", "gluten", "egg", "soy"], spiceLevel: SpiceLevel.NONE,
     },
     {
@@ -558,23 +558,18 @@ async function main() {
 
     // ---------- DESSERTS ----------
     {
-      name: "Mochi Caramelo e Amêndoa", slug: "mochi-caramelo", categorySlug: "desserts",
-      description: "Mochi de caramelo e amêndoa",
-      price: 4.00, images: ["/Menu/desserts/mochi_caramel_almond.png"],
+      name: "Mochi Cheesecake", slug: "mochi-cheesecake", categorySlug: "desserts",
+      description: "Mochi de cheesecake",
+      price: 4.00, images: ["/Menu/desserts/mochi_cheesecake.png"],
       isVegetarian: true, allergens: ["milk"], spiceLevel: SpiceLevel.NONE,
     },
     {
-      name: "Mochi Limão", slug: "mochi-limao", categorySlug: "desserts",
-      description: "Mochi de limão",
-      price: 3.00, images: ["/Menu/desserts/mochi_lemon.png"],
+      name: "Mochi Chocolate", slug: "mochi-chocolate", categorySlug: "desserts",
+      description: "Mochi de chocolate",
+      price: 4.00, images: ["/Menu/desserts/mochi_chocolate.png"],
       isVegetarian: true, allergens: ["milk"], spiceLevel: SpiceLevel.NONE,
     },
-    {
-      name: "Mochi Maracujá", slug: "mochi-maracuja", categorySlug: "desserts",
-      description: "Mochi de maracujá",
-      price: 3.00, images: ["/Menu/desserts/mochi_maracuja.png"],
-      isVegetarian: true, allergens: ["milk"], spiceLevel: SpiceLevel.NONE,
-    },
+    
     {
       name: "Petit Gâteau", slug: "petit-gateau", categorySlug: "desserts",
       description: "Petit gâteau",
@@ -589,9 +584,9 @@ async function main() {
       isVegetarian: true, allergens: ["milk"], spiceLevel: SpiceLevel.NONE,
     },
     {
-      name: "Gelado Chocolate (1 bola)", slug: "gelado-chocolate", categorySlug: "desserts",
-      description: "Gelado de chocolate",
-      price: 2.00, images: ["/Menu/desserts/chocolate_icecream.png"],
+      name: "Petit Gâteau c/ gelado baunilha", slug: "gelado-e-petitgateau", categorySlug: "desserts",
+      description: "Petit Gâteau com Gelado de Baunilha",
+      price: 5.00, images: ["/Menu/desserts/petit_gataeu_gelado.png"],
       isVegetarian: true, allergens: ["milk"], spiceLevel: SpiceLevel.NONE,
     },
 
@@ -603,24 +598,32 @@ async function main() {
       isVegetarian: true, isVegan: true, isGlutenFree: true,
       allergens: [], spiceLevel: SpiceLevel.NONE,
     },
-
+      */
     // ---------- COCKTAILS ----------
     {
-      name: "Martini", slug: "martini", categorySlug: "cocktails",
-      description: "Martini classico",
-      price: 12.00, images: [""],
-      isVegetarian: true, isVegan: true, isGlutenFree: true,
+      name: "Espresso-Martini", slug: " espresso-martini", categorySlug: "cocktails",
+      description: "espresso Martini",
+      price: 9.00, images: ["/Menu/cocktails/espresso_martini.jpeg"],
       allergens: [], spiceLevel: SpiceLevel.NONE,
     },
 
+
+    //---Drinks--
+
+     {
+      name: "Home-made Icetea", slug: " home made icetea", categorySlug: "drinks",
+      description: "homemade lemon icetea",
+      price: 4.00, images: ["/Menu/drinks/homemade_icetea.jpeg"],
+      allergens: [], spiceLevel: SpiceLevel.NONE,
+    },
     // ---------- WINE LIST ----------
-    {
+   /*  {
       name: "Copo Vinho Tinto/branco da Casa", slug: "cup-wine", categorySlug: "wine-list",
       description: "Copo de vinho tinto da casa",
       price: 4.00, images: [""],
       isVegetarian: true, isVegan: true, isGlutenFree: true,
       allergens: [], spiceLevel: SpiceLevel.NONE,
-    }, */
+    },  */
   ];
 
   for (const item of items) {
