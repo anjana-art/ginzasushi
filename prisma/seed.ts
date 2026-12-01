@@ -355,6 +355,14 @@ async function main() {
       isFeatured: true,
     },
     {
+      name: "Gunkan tobiko misto - 2 peças", slug: "gunkan-nuri-tobikomisto", categorySlug: "gunkan",
+      description: "tobiko misto  sobre arroz, envolto em nori",
+      price: 6.00, images: ["/Menu/gunkan/gunkan_tobiko_misto.jpeg"],
+      isVegetarian: true, isVegan: true,
+      allergens: [], spiceLevel: SpiceLevel.NONE,
+      isFeatured: true,
+    },
+    {
       name: "Gunkan Envolto em Salmão com Atum - 2 peças", slug: "gunkan-tuna-topping", categorySlug: "gunkan",
       description: "Atum sobre arroz, envolto em salmão",
       price: 3.50, images: ["/Menu/gunkan/gunkan_salmon_tuna.jpeg"],
@@ -404,10 +412,11 @@ async function main() {
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
       isFeatured: true,
     },
+    
     {
       name: "Gunkan Envolto em Salmão com tobiko misto- 3 peças", slug: "gunkan-tobiko-misto", categorySlug: "gunkan",
       description: "tobiko misto topping , envolto em salmão",
-      price: 6.00, images: ["/Menu/gunkan/gunkan_tobiko_misto.jpeg"],
+      price: 6.00, images: ["/Menu/gunkan/gunkan_salmon_misto.jpeg"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
       isFeatured: true,
     },
@@ -416,14 +425,14 @@ async function main() {
     {
       name: "Sashimi Salmão - 5 peças", slug: "salmon-sashimi", categorySlug: "sashimi",
       description: "Fatias de salmão fresco premium",
-      price: 4.50, images: ["/Menu/sashimi/sashimi-salmon.jpg"],
+      price: 4.50, images: ["/Menu/sashimi/sashimi_salmon.png"],
       isContainsRawFish: true, isGlutenFree: true, allergens: ["fish"],
       spiceLevel: SpiceLevel.NONE,
     },
     {
       name: "Sashimi Atum - 5 peças", slug: "tuna-sashimi", categorySlug: "sashimi",
       description: "Fatias de atum fresco premium",
-      price: 5.50, images: ["/Menu/sashimi/sashimi-tuna.jpg"],
+      price: 5.50, images: ["/Menu/sashimi/sashimi_atum.png"],
       isContainsRawFish: true, isGlutenFree: true, allergens: ["fish"],
       spiceLevel: SpiceLevel.NONE,
     },
@@ -435,12 +444,13 @@ async function main() {
       spiceLevel: SpiceLevel.NONE,
     },
     {
-      name: "Sashimi Polvo - 5 peças", slug: "octopus-sashimi", categorySlug: "sashimi",
-      description: "Fatias de polvo premium",
-      price: 5.00, images: ["/Menu/sashimi/sashimi-octopus.jpg"],
+      name: "Sashimi Misto - 16 peças", slug: "misto-sashimi", categorySlug: "sashimi",
+      description: "Fatias de sashimi misto",
+      price: 15.00, images: ["/Menu/sashimi/sashimi_misto.png"],
       isContainsRawFish: true, isGlutenFree: true, allergens: ["fish"],
       spiceLevel: SpiceLevel.NONE,
     },
+
 
     // ---------- HOT ROLLS ----------
     {
@@ -458,9 +468,15 @@ async function main() {
 
     // ---------- HOT STARTERS ----------
     {
-      name: "Sopa", slug: "miso-sopa", categorySlug: "hot-starters",
-      description: "Sopa de miso",
+      name: "Sopa miso", slug: "miso-sopa", categorySlug: "hot-starters",
+      description: "Caldo japonês de miso com alga wakame, cubos de tofu, cogumelos e cenoura, finalizado com cebolinho fresco",
       price: 3.50, images: ["/Menu/hot-starters/miso-sopa.jpeg"],
+      allergens: ["shellfish", "gluten", "egg", "soy"], spiceLevel: SpiceLevel.NONE,
+    },
+     {
+      name: "Spicy sopa miso", slug: "miso-sopa-spicy", categorySlug: "hot-starters",
+      description: "Caldo japonês de miso com alga wakame, cubos de tofu, cogumelos e cenoura, finalizado com cebolinho fresco e molho de picante",
+      price: 3.60, images: ["/Menu/hot-starters/miso-sopa.jpeg"],
       allergens: ["shellfish", "gluten", "egg", "soy"], spiceLevel: SpiceLevel.NONE,
     },
     {
@@ -533,6 +549,12 @@ async function main() {
        price: 12.90, images: ["/Menu/novidade/menu_launch.png"],
        isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
      },
+      {
+      name: "Nigiri Colorado- 5 peças", slug: "misto-nigiri", categorySlug: "nigiri",
+      description: "Seleção de cinco nigiris: salmão fresco com cebolinho, salmão braseado com molho teriyaki caseiro e sésamo, atum com tobiko preto, camarão com uma fatia de queijo braseado e polvo com tobiko vermelho",
+      price: 9.5, images: ["/Menu/nigiri/nigiri_misto.jpeg"],
+      isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
+    },
 
     // ---------- DESSERTS ----------
     {

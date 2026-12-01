@@ -303,14 +303,7 @@ export default async function HomePage() {
                     <p className="font-serif text-sm font-bold sm:text-lg">
                       {formatPrice(item.price)}
                     </p>
-                    <QuickAddButton
-                      menuItemId={item.id}
-                      name={item.name}
-                      price={Number(item.price)}
-                      image={item.images[0]}
-                      hasOptions={item.options.length > 0}
-                      slug={item.slug}
-                    />
+                    
                   </div>
                 </article>
               ))}
