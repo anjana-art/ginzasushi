@@ -550,7 +550,7 @@ async function main() {
        isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
      },
       {
-      name: "Nigiri Colorado- 5 peças", slug: "misto-nigiri", categorySlug: "nigiri",
+      name: "Nigiri Colorado- 5 peças", slug: "colorado-nigiri", categorySlug: "novidade",
       description: "Seleção de cinco nigiris: salmão fresco com cebolinho, salmão braseado com molho teriyaki caseiro e sésamo, atum com tobiko preto, camarão com uma fatia de queijo braseado e polvo com tobiko vermelho",
       price: 9.5, images: ["/Menu/nigiri/nigiri_misto.jpeg"],
       isContainsRawFish: true, allergens: ["fish"], spiceLevel: SpiceLevel.NONE,
